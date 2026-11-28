@@ -14,6 +14,8 @@ module "permissions" {
 }
 
 locals {
+  permissions_boundary_from_policy = var.permissions_boundary_policy == null ? null : "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:policy/${var.permissions_boundary_policy}"
+
   trust_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -31,8 +33,15 @@ resource "aws_iam_role" "act" {
   name                 = var.role_name
   description          = "Read-only role Act assumes with an external ID"
   assume_role_policy   = local.trust_policy
-  permissions_boundary = var.permissions_boundary_arn
+  permissions_boundary = var.permissions_boundary_arn != null ? var.permissions_boundary_arn : local.permissions_boundary_from_policy
   tags                 = merge(var.tags, { DeploymentVersion = module.permissions.deployment_version })
+
+  lifecycle {
+    precondition {
+      condition     = var.permissions_boundary_arn == null || var.permissions_boundary_policy == null
+      error_message = "Set permissions_boundary_policy or permissions_boundary_arn, not both."
+    }
+  }
 }
 
 resource "aws_iam_role_policy_attachment" "managed" {

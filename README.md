@@ -43,6 +43,43 @@ Set `organizational_unit_ids` to cover some units instead of the root, and `call
 
 Every permission group (Kubernetes inside EKS, CloudTrail logs, AI services) is granted by default, as in the Act console. Set `permission_groups` to grant only some of them, and pass the `disabled_capabilities` output to Act.
 
+## Permissions boundary
+
+Set `permissions_boundary_policy` to cap the Act role with a permissions boundary you own, without editing the module. It is the name of a customer managed IAM policy, with an optional path and no leading slash (`ActBoundary` or `guardrails/ActBoundary`), never an ARN. The module builds the ARN in each account as `arn:<partition>:iam::<account id>:policy/<value>`. The role's effective permissions are the intersection of Act's policies and your boundary.
+
+```hcl
+module "act" {
+  source  = "act-security/act/aws"
+  version = "~> 0.2"
+
+  role_name                   = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
+  external_id                 = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
+  act_principal_arn           = "arn:aws:iam::222222222222:role/act-principal"
+  permissions_boundary_policy = "guardrails/ActBoundary"
+}
+```
+
+The boundary policy must exist with the same name and path in the account before you apply. For an organization that means the management account and every member account: a StackSet instance in an account without the policy fails, and so does every member account the StackSet deploys to automatically later. Roll the policy out first, with your own StackSet, Control Tower customization or account baseline. A service control policy does not apply to the management account, which is why the boundary is the way to cap the role there.
+
+A boundary only caps what the role can do. Use `Allow *` plus the actions you want denied; an allow-list boundary must include every action Act's policies grant, or the missing ones fail at scan time instead of showing up as missing permissions.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "AllowAll", "Effect": "Allow", "Action": "*", "Resource": "*" },
+    {
+      "Sid": "DenyWhatActMustNotRead",
+      "Effect": "Deny",
+      "Action": ["s3:GetObject", "secretsmanager:GetSecretValue"],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+`permissions_boundary_arn` keeps working unchanged and covers only the role in the account the module runs in. Set it or `permissions_boundary_policy`, not both. Only `permissions_boundary_policy` also covers the member roles of an organization.
+
 ## Compatibility
 
 Terraform 1.5.7 or later and the AWS provider 5.0 or later, 6.0 or later for the `organization` submodule. The tests in `tests/` use a mock provider and need Terraform 1.7 or later.
@@ -120,7 +157,8 @@ Every group is granted by default, as in the Act console. Set `permission_groups
 | deprecated\_principal\_arns | Act principals being retired that the role keeps trusting during a rotation, `deprecated_principal_arns` from the Act onboarding values. | `list(string)` | `[]` | no |
 | enable\_eks\_cluster\_access | See access inside your EKS clusters. If turned off, Act sees your EKS clusters but not the access inside them. Ignored when `permission_groups` is set. | `bool` | `true` | no |
 | permission\_groups | The permission groups to grant, each set to {}: `kubernetes`, `cloudtrail_logs` (optionally `{ bucket = "<name>" }` to limit log reads to that bucket) and `ai_services`. A group left out is not granted, and `{}` grants none. When set, it decides every group and the bucket, and `enable_eks_cluster_access` and `cloudtrail_bucket_name` are ignored. Null grants every group, with kubernetes following `enable_eks_cluster_access` and the bucket following `cloudtrail_bucket_name`, as the Act console does by default. | `any` | `null` | no |
-| permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role. | `string` | `null` | no |
+| permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role. Set this or `permissions_boundary_policy`, not both. | `string` | `null` | no |
+| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so the policy must already exist there under the same name and path. Never an ARN. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
 | tags | AWS tags for the role and its policies. | `map(string)` | `{}` | no |
 
 ## Outputs
@@ -134,6 +172,7 @@ Every group is granted by default, as in the Act console. Set `permission_groups
 | external\_id | The external ID the role's trust policy requires, passed through. Not a secret. |
 | managed\_policy\_arns | AWS managed policies attached to the role. |
 | permission\_groups | Every permission group, true when it is granted. |
+| permissions\_boundary\_arn | ARN of the permissions boundary on the role, or null when it has none. |
 | permissions\_hash | SHA-256 over the permission files of this release. |
 | role\_arn | ARN of the role Act assumes. Pass it to `role_arn` of `act_aws_account_deployment`. |
 | role\_name | Name of the role Act assumes. |

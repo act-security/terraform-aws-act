@@ -60,9 +60,20 @@ variable "cloudtrail_bucket_name" {
 }
 
 variable "permissions_boundary_arn" {
-  description = "ARN of a permissions boundary to attach to the role."
+  description = "ARN of a permissions boundary to attach to the role. Set this or `permissions_boundary_policy`, not both."
   type        = string
   default     = null
+}
+
+variable "permissions_boundary_policy" {
+  description = "Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so the policy must already exist there under the same name and path. Never an ARN. Set this or `permissions_boundary_arn`, not both."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.permissions_boundary_policy == null || can(regex("^([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy))
+    error_message = "permissions_boundary_policy must be a policy name with an optional path, such as Name or team/Name, not an ARN."
+  }
 }
 
 variable "tags" {

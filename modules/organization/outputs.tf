@@ -77,3 +77,8 @@ output "permissions_hash" {
   description = "SHA-256 over the permission files of this release."
   value       = module.role.permissions_hash
 }
+
+output "permissions_boundary_arn" {
+  description = "ARN of the permissions boundary on the role in this account, or null when it has none. Member roles take `permissions_boundary_policy` only."
+  value       = module.role.permissions_boundary_arn
+}

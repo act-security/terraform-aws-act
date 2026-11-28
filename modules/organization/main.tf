@@ -22,15 +22,16 @@ locals {
 module "role" {
   source = "../.."
 
-  role_name                 = var.role_name
-  external_id               = var.external_id
-  act_principal_arn         = var.act_principal_arn
-  deprecated_principal_arns = var.deprecated_principal_arns
-  permission_groups         = var.permission_groups
-  enable_eks_cluster_access = var.enable_eks_cluster_access
-  cloudtrail_bucket_name    = var.cloudtrail_bucket_name
-  permissions_boundary_arn  = var.permissions_boundary_arn
-  tags                      = var.tags
+  role_name                   = var.role_name
+  external_id                 = var.external_id
+  act_principal_arn           = var.act_principal_arn
+  deprecated_principal_arns   = var.deprecated_principal_arns
+  permission_groups           = var.permission_groups
+  enable_eks_cluster_access   = var.enable_eks_cluster_access
+  cloudtrail_bucket_name      = var.cloudtrail_bucket_name
+  permissions_boundary_arn    = var.permissions_boundary_arn
+  permissions_boundary_policy = var.permissions_boundary_policy
+  tags                        = var.tags
 }
 
 module "member_permissions" {

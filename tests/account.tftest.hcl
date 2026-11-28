@@ -286,3 +286,72 @@ run "renders_the_partition_where_act_does" {
     error_message = "The CloudTrail log ARNs must use the partition the role lives in."
   }
 }
+
+run "has_no_boundary_by_default" {
+  command = plan
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == null
+    error_message = "No boundary is set unless asked for."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/ActBoundary"
+    error_message = "The boundary ARN must be built from the partition and account the role lives in."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_pathed_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "guardrails/team/ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/guardrails/team/ActBoundary"
+    error_message = "The path must stay part of the policy ARN."
+  }
+}
+
+run "keeps_the_boundary_arn_variable" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    error_message = "permissions_boundary_arn must keep working."
+  }
+}
+
+run "refuses_both_boundary_variables" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn    = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    permissions_boundary_policy = "ActBoundary"
+  }
+
+  expect_failures = [aws_iam_role.act]
+}
+
+run "refuses_a_boundary_arn_as_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn:aws:iam::111111111111:policy/ActBoundary"
+  }
+
+  expect_failures = [var.permissions_boundary_policy]
+}

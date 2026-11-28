@@ -265,3 +265,101 @@ run "needs_targets_where_roots_are_hidden" {
 
   expect_failures = [aws_cloudformation_stack_set.members]
 }
+
+run "adds_no_boundary_by_default" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == null
+    error_message = "No boundary is set on the management role unless asked for."
+  }
+
+  assert {
+    condition     = !strcontains(aws_cloudformation_stack_set.members.template_body, "PermissionsBoundary")
+    error_message = "The member template must not mention a boundary unless asked for."
+  }
+}
+
+run "caps_the_management_and_member_roles_with_a_pathed_policy_name" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy = "guardrails/ActBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/guardrails/ActBoundary"
+    error_message = "The management role takes the boundary from its own account."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/guardrails/ActBoundary" }
+    error_message = "Member roles take the boundary from their own account."
+  }
+}
+
+run "caps_the_roles_with_a_plain_policy_name" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy = "ActBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/ActBoundary"
+    error_message = "The management role takes a plain policy name."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/ActBoundary" }
+    error_message = "Member roles take a plain policy name."
+  }
+}
+
+run "keeps_the_boundary_arn_on_the_management_role_only" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    error_message = "permissions_boundary_arn must keep working on the management role."
+  }
+
+  assert {
+    condition     = !strcontains(aws_cloudformation_stack_set.members.template_body, "PermissionsBoundary")
+    error_message = "permissions_boundary_arn must keep leaving member roles without a boundary."
+  }
+}
+
+run "refuses_a_boundary_arn_as_policy_name" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy = "arn:aws:iam::111111111111:policy/ActBoundary"
+  }
+
+  expect_failures = [var.permissions_boundary_policy]
+}

@@ -24,3 +24,9 @@ variable "permission_groups" {
   type        = any
   default     = null
 }
+
+variable "permissions_boundary_policy" {
+  description = "Name, with an optional path, of a customer managed IAM policy that already exists in every target account, to cap the Act roles with. Null sets no boundary."
+  type        = string
+  default     = null
+}
