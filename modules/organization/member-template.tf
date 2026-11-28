@@ -12,7 +12,7 @@ locals {
     }
   }
 
-  member_boundary_is_arn = var.permissions_boundary_policy != null && startswith(var.permissions_boundary_policy, "arn:")
+  member_boundary_is_arn = can(regex("^arn:", var.permissions_boundary_policy))
 
   member_permissions_boundary = merge(
     local.member_boundary_is_arn ? { PermissionsBoundary = var.permissions_boundary_policy } : {},
