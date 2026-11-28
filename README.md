@@ -45,7 +45,7 @@ Every permission group (Kubernetes inside EKS, CloudTrail logs, AI services) is 
 
 ## Permissions boundary
 
-Set `permissions_boundary_policy` to cap the Act role with a permissions boundary you own, without editing the module. It is the name of a customer managed IAM policy, with an optional path and no leading slash (`ActBoundary` or `guardrails/ActBoundary`), never an ARN. The module builds the ARN in each account as `arn:<partition>:iam::<account id>:policy/<value>`. The role's effective permissions are the intersection of Act's policies and your boundary.
+Set `permissions_boundary_policy` to cap the Act role with a permissions boundary you own, without editing the module. It is the name of a customer managed IAM policy, with an optional path and no leading slash (`ActBoundary` or `guardrails/ActBoundary`), or the ARN of an AWS managed policy (`arn:aws:iam::aws:policy/Name`, also `aws-cn` and `aws-us-gov`), which is used as-is because it is the same in every account. For a name, the module builds the ARN in each account as `arn:<partition>:iam::<account id>:policy/<value>`. An ARN with an account ID is rejected, because it pins one account and breaks member accounts. The role's effective permissions are the intersection of Act's policies and your boundary.
 
 ```hcl
 module "act" {
@@ -59,7 +59,7 @@ module "act" {
 }
 ```
 
-The boundary policy must exist with the same name and path in the account before you apply. For an organization that means the management account and every member account: a StackSet instance in an account without the policy fails, and so does every member account the StackSet deploys to automatically later. Roll the policy out first, with your own StackSet, Control Tower customization or account baseline. A service control policy does not apply to the management account, which is why the boundary is the way to cap the role there.
+A customer managed boundary policy must exist with the same name and path in the account before you apply; an AWS managed policy needs no preparation. For an organization that means the management account and every member account: a StackSet instance in an account without the policy fails, and so does every member account the StackSet deploys to automatically later. Roll the policy out first, with your own StackSet, Control Tower customization or account baseline. A service control policy does not apply to the management account, which is why the boundary is the way to cap the role there.
 
 A boundary only caps what the role can do. Use `Allow *` plus the actions you want denied; an allow-list boundary must include every action Act's policies grant, or the missing ones fail at scan time instead of showing up as missing permissions.
 
@@ -158,7 +158,7 @@ Every group is granted by default, as in the Act console. Set `permission_groups
 | enable\_eks\_cluster\_access | See access inside your EKS clusters. If turned off, Act sees your EKS clusters but not the access inside them. Ignored when `permission_groups` is set. | `bool` | `true` | no |
 | permission\_groups | The permission groups to grant, each set to {}: `kubernetes`, `cloudtrail_logs` (optionally `{ bucket = "<name>" }` to limit log reads to that bucket) and `ai_services`. A group left out is not granted, and `{}` grants none. When set, it decides every group and the bucket, and `enable_eks_cluster_access` and `cloudtrail_bucket_name` are ignored. Null grants every group, with kubernetes following `enable_eks_cluster_access` and the bucket following `cloudtrail_bucket_name`, as the Act console does by default. | `any` | `null` | no |
 | permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role. Set this or `permissions_boundary_policy`, not both. | `string` | `null` | no |
-| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so the policy must already exist there under the same name and path. Never an ARN. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
+| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so a customer managed policy must already exist there under the same name and path. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
 | tags | AWS tags for the role and its policies. | `map(string)` | `{}` | no |
 
 ## Outputs

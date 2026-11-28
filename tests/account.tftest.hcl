@@ -346,7 +346,20 @@ run "refuses_both_boundary_variables" {
   expect_failures = [aws_iam_role.act]
 }
 
-run "refuses_a_boundary_arn_as_policy_name" {
+run "uses_an_aws_managed_policy_arn_as_is" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn:aws-us-gov:iam::aws:policy/job-function/ViewOnlyAccess"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws-us-gov:iam::aws:policy/job-function/ViewOnlyAccess"
+    error_message = "An AWS managed policy ARN is the same in every account and is used as given."
+  }
+}
+
+run "refuses_a_customer_managed_arn_as_policy_name" {
   command = plan
 
   variables {

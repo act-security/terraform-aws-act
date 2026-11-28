@@ -66,13 +66,13 @@ variable "permissions_boundary_arn" {
 }
 
 variable "permissions_boundary_policy" {
-  description = "Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so the policy must already exist there under the same name and path. Never an ARN. Set this or `permissions_boundary_arn`, not both."
+  description = "Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so a customer managed policy must already exist there under the same name and path. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both."
   type        = string
   default     = null
 
   validation {
-    condition     = var.permissions_boundary_policy == null || can(regex("^([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy))
-    error_message = "permissions_boundary_policy must be a policy name with an optional path, such as Name or team/Name, not an ARN."
+    condition     = var.permissions_boundary_policy == null || can(regex("^([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy)) || can(regex("^arn:aws(-cn|-us-gov)?:iam::aws:policy/([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy))
+    error_message = "permissions_boundary_policy must be a customer managed policy name with an optional path, such as Name or team/Name, or the ARN of an AWS managed policy, such as arn:aws:iam::aws:policy/Name. An ARN with an account ID is not accepted."
   }
 }
 

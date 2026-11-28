@@ -350,7 +350,29 @@ run "keeps_the_boundary_arn_on_the_management_role_only" {
   }
 }
 
-run "refuses_a_boundary_arn_as_policy_name" {
+run "caps_the_roles_with_an_aws_managed_policy_arn" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy = "arn:aws:iam::aws:policy/PowerUserAccess"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::aws:policy/PowerUserAccess"
+    error_message = "The management role takes an AWS managed policy ARN as given."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == "arn:aws:iam::aws:policy/PowerUserAccess"
+    error_message = "Member roles take an AWS managed policy ARN as a plain string."
+  }
+}
+
+run "refuses_a_customer_managed_arn_as_policy_name" {
   command = plan
 
   module {

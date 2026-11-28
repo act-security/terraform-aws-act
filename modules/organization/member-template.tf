@@ -12,9 +12,14 @@ locals {
     }
   }
 
-  member_permissions_boundary = var.permissions_boundary_policy == null ? {} : {
-    PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${var.permissions_boundary_policy}" }
-  }
+  member_boundary_is_arn = var.permissions_boundary_policy != null && startswith(var.permissions_boundary_policy, "arn:")
+
+  member_permissions_boundary = merge(
+    local.member_boundary_is_arn ? { PermissionsBoundary = var.permissions_boundary_policy } : {},
+    var.permissions_boundary_policy != null && !local.member_boundary_is_arn ? {
+      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${var.permissions_boundary_policy}" }
+    } : {},
+  )
 
   member_role_properties = merge(local.member_permissions_boundary, {
     RoleName    = local.member_role_name
