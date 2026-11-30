@@ -372,6 +372,28 @@ run "caps_the_roles_with_an_aws_managed_policy_arn" {
   }
 }
 
+run "caps_the_roles_with_a_leading_slash_path" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy = "/guardrails/ActBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/guardrails/ActBoundary"
+    error_message = "A leading slash must not double the slash in the management role ARN."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/guardrails/ActBoundary" }
+    error_message = "A leading slash must not double the slash in the member role ARN."
+  }
+}
+
 run "refuses_a_customer_managed_arn_as_policy_name" {
   command = plan
 

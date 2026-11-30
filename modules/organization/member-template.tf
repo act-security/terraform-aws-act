@@ -17,7 +17,7 @@ locals {
   member_permissions_boundary = merge(
     local.member_boundary_is_arn ? { PermissionsBoundary = var.permissions_boundary_policy } : {},
     var.permissions_boundary_policy != null && !local.member_boundary_is_arn ? {
-      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${var.permissions_boundary_policy}" }
+      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${trimprefix(var.permissions_boundary_policy, "/")}" }
     } : {},
   )
 

@@ -27,7 +27,7 @@ run "creates_the_role_with_todays_permissions" {
   }
 
   assert {
-    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261128-a0fa0902"
+    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261130-d5530601"
     error_message = "The role must carry the DeploymentVersion tag Act reads."
   }
 
@@ -356,6 +356,32 @@ run "uses_an_aws_managed_policy_arn_as_is" {
   assert {
     condition     = aws_iam_role.act.permissions_boundary == "arn:aws-us-gov:iam::aws:policy/job-function/ViewOnlyAccess"
     error_message = "An AWS managed policy ARN is the same in every account and is used as given."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_leading_slash_path" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "/guardrails/team/ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/guardrails/team/ActBoundary"
+    error_message = "A leading slash must not double the slash in the ARN."
+  }
+}
+
+run "treats_a_policy_named_arn_as_a_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/arn"
+    error_message = "A policy named arn is a name, not an ARN."
   }
 }
 

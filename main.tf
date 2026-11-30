@@ -14,7 +14,7 @@ module "permissions" {
 }
 
 locals {
-  permissions_boundary_from_policy = var.permissions_boundary_policy == null ? null : startswith(var.permissions_boundary_policy, "arn:") ? var.permissions_boundary_policy : "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:policy/${var.permissions_boundary_policy}"
+  permissions_boundary_from_policy = var.permissions_boundary_policy == null ? null : startswith(var.permissions_boundary_policy, "arn:") ? var.permissions_boundary_policy : "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:policy/${trimprefix(var.permissions_boundary_policy, "/")}"
 
   trust_policy = jsonencode({
     Version = "2012-10-17"

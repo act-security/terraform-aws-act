@@ -86,7 +86,7 @@ Terraform 1.5.7 or later and the AWS provider 5.0 or later, 6.0 or later for the
 
 ## Permissions
 
-The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261128-a0fa0902`.
+The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261130-d5530601`.
 
 ### AWS managed policies
 
@@ -158,7 +158,7 @@ Every group is granted by default, as in the Act console. Set `permission_groups
 | enable\_eks\_cluster\_access | See access inside your EKS clusters. If turned off, Act sees your EKS clusters but not the access inside them. Ignored when `permission_groups` is set. | `bool` | `true` | no |
 | permission\_groups | The permission groups to grant, each set to {}: `kubernetes`, `cloudtrail_logs` (optionally `{ bucket = "<name>" }` to limit log reads to that bucket) and `ai_services`. A group left out is not granted, and `{}` grants none. When set, it decides every group and the bucket, and `enable_eks_cluster_access` and `cloudtrail_bucket_name` are ignored. Null grants every group, with kubernetes following `enable_eks_cluster_access` and the bucket following `cloudtrail_bucket_name`, as the Act console does by default. | `any` | `null` | no |
 | permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role. Set this or `permissions_boundary_policy`, not both. | `string` | `null` | no |
-| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path and no leading slash (`Name` or `team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so a customer managed policy must already exist there under the same name and path. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
+| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path (`Name`, `team/Name` or `/team/Name`), attached as the permissions boundary of the role. The module builds the ARN from the account it runs in, so a customer managed policy must already exist there under the same name and path. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
 | tags | AWS tags for the role and its policies. | `map(string)` | `{}` | no |
 
 ## Outputs
