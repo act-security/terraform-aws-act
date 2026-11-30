@@ -27,7 +27,7 @@ run "creates_the_role_with_todays_permissions" {
   }
 
   assert {
-    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261123-4ad80fa5"
+    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261130-d5530601"
     error_message = "The role must carry the DeploymentVersion tag Act reads."
   }
 
@@ -285,4 +285,112 @@ run "renders_the_partition_where_act_does" {
     condition     = strcontains(aws_iam_policy.group["CloudTrailLogs"].policy, "arn:aws-us-gov:s3:::*/AWSLogs/*")
     error_message = "The CloudTrail log ARNs must use the partition the role lives in."
   }
+}
+
+run "has_no_boundary_by_default" {
+  command = plan
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == null
+    error_message = "No boundary is set unless asked for."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/ActBoundary"
+    error_message = "The boundary ARN must be built from the partition and account the role lives in."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_pathed_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "guardrails/team/ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/guardrails/team/ActBoundary"
+    error_message = "The path must stay part of the policy ARN."
+  }
+}
+
+run "keeps_the_boundary_arn_variable" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    error_message = "permissions_boundary_arn must keep working."
+  }
+}
+
+run "refuses_both_boundary_variables" {
+  command = plan
+
+  variables {
+    permissions_boundary_arn    = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    permissions_boundary_policy = "ActBoundary"
+  }
+
+  expect_failures = [aws_iam_role.act]
+}
+
+run "uses_an_aws_managed_policy_arn_as_is" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn:aws-us-gov:iam::aws:policy/job-function/ViewOnlyAccess"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws-us-gov:iam::aws:policy/job-function/ViewOnlyAccess"
+    error_message = "An AWS managed policy ARN is the same in every account and is used as given."
+  }
+}
+
+run "builds_the_boundary_arn_from_a_leading_slash_path" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "/guardrails/team/ActBoundary"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/guardrails/team/ActBoundary"
+    error_message = "A leading slash must not double the slash in the ARN."
+  }
+}
+
+run "treats_a_policy_named_arn_as_a_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn"
+  }
+
+  assert {
+    condition     = aws_iam_role.act.permissions_boundary == "arn:aws:iam::111111111111:policy/arn"
+    error_message = "A policy named arn is a name, not an ARN."
+  }
+}
+
+run "refuses_a_customer_managed_arn_as_policy_name" {
+  command = plan
+
+  variables {
+    permissions_boundary_policy = "arn:aws:iam::111111111111:policy/ActBoundary"
+  }
+
+  expect_failures = [var.permissions_boundary_policy]
 }

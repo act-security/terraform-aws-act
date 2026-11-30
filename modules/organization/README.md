@@ -6,6 +6,8 @@ Run it in the management account, or in a CloudFormation StackSets delegated adm
 
 Trusted access for StackSets with AWS Organizations must be on (`aws cloudformation activate-organizations-access`), and a delegated administrator must be registered from the management account first.
 
+Set `permissions_boundary_policy` to cap the role in this account and every member role with a customer managed IAM policy, given as a name with an optional path (`ActBoundary` or `guardrails/ActBoundary`), or as the ARN of an AWS managed policy (`arn:aws:iam::aws:policy/Name`), which is used as-is in every account and needs no preparation. The member roles get `PermissionsBoundary` through `Fn::Sub` with their own partition and account ID, so a customer managed policy must already exist with the same name and path in the management account and in every member account before apply. A StackSet instance in an account without it fails, including accounts the StackSet deploys to automatically later. `permissions_boundary_arn` still covers only the role in this account; set one of the two, not both. The [root README](../../README.md#permissions-boundary) has a sample boundary policy.
+
 ## Requirements
 
 | Name | Version |
@@ -54,7 +56,8 @@ Trusted access for StackSets with AWS Organizations must be on (`aws cloudformat
 | member\_role\_path | IAM path of the member roles, `member_role_path` from the Act onboarding values. | `string` | `"/"` | no |
 | organizational\_unit\_ids | The organizational units to cover, `ou-...`. Set this or `root_id`. To leave a unit out, list the others. | `set(string)` | `[]` | no |
 | permission\_groups | The permission groups to grant every Act role, each set to {}: `kubernetes`, `cloudtrail_logs` (optionally `{ bucket = "<name>" }` to limit log reads to that bucket) and `ai_services`. A group left out is not granted, and `{}` grants none. When set, it decides every group and the bucket, and `enable_eks_cluster_access` and `cloudtrail_bucket_name` are ignored. Null grants every group, as the Act console does by default. | `any` | `null` | no |
-| permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role in this account. Member roles get none. | `string` | `null` | no |
+| permissions\_boundary\_arn | ARN of a permissions boundary to attach to the role in this account. Member roles get none; use `permissions_boundary_policy` to cover them. Set this or `permissions_boundary_policy`, not both. | `string` | `null` | no |
+| permissions\_boundary\_policy | Name of a customer managed IAM policy, with an optional path (`Name`, `team/Name` or `/team/Name`), attached as the permissions boundary of the role in this account and of every member role. The ARN is built per account, so a customer managed policy must already exist in the management account and in every member account under the same name and path before apply; a StackSet instance in an account without it fails, including accounts the StackSet deploys to automatically later. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is in every account with no per-account preparation. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both. | `string` | `null` | no |
 | root\_id | The organization root, `r-...`, to cover every account. Set this or `organizational_unit_ids`. From the management account both can be left out and the module covers the root. | `string` | `null` | no |
 | tags | AWS tags for the role, policies and StackSet. | `map(string)` | `{}` | no |
 
@@ -72,6 +75,7 @@ Trusted access for StackSets with AWS Organizations must be on (`aws cloudformat
 | organization\_id | The AWS organization, `o-...`. Pass it to `organization_id` of `act_aws_organization_deployment`. |
 | organizational\_unit\_ids | The organizational units the StackSet targets, or null when it targets the root. Pass it to `organizational_unit_ids` of `act_aws_organization_deployment`. |
 | permission\_groups | Every permission group, true when it is granted. |
+| permissions\_boundary\_arn | ARN of the permissions boundary on the role in this account, or null when it has none. Member roles take `permissions_boundary_policy` only. |
 | permissions\_hash | SHA-256 over the permission files of this release. |
 | role\_arn | ARN of the role Act assumes in this account. Pass it to `role_arn` of `act_aws_organization_deployment`. |
 | role\_name | Name of the role Act assumes in this account. |

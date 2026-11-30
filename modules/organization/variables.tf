@@ -91,9 +91,20 @@ variable "cloudtrail_bucket_name" {
 }
 
 variable "permissions_boundary_arn" {
-  description = "ARN of a permissions boundary to attach to the role in this account. Member roles get none."
+  description = "ARN of a permissions boundary to attach to the role in this account. Member roles get none; use `permissions_boundary_policy` to cover them. Set this or `permissions_boundary_policy`, not both."
   type        = string
   default     = null
+}
+
+variable "permissions_boundary_policy" {
+  description = "Name of a customer managed IAM policy, with an optional path (`Name`, `team/Name` or `/team/Name`), attached as the permissions boundary of the role in this account and of every member role. The ARN is built per account, so a customer managed policy must already exist in the management account and in every member account under the same name and path before apply; a StackSet instance in an account without it fails, including accounts the StackSet deploys to automatically later. An AWS managed policy can be given as its ARN (`arn:aws:iam::aws:policy/Name`), used as-is in every account with no per-account preparation. An ARN with an account ID is not accepted. Set this or `permissions_boundary_arn`, not both."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.permissions_boundary_policy == null || can(regex("^/?([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy)) || can(regex("^arn:aws(-cn|-us-gov)?:iam::aws:policy/([A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,128}$", var.permissions_boundary_policy))
+    error_message = "permissions_boundary_policy must be a customer managed policy name with an optional path, such as Name, team/Name or /team/Name, or the ARN of an AWS managed policy, such as arn:aws:iam::aws:policy/Name. An ARN with an account ID is not accepted."
+  }
 }
 
 variable "tags" {

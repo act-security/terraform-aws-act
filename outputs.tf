@@ -52,3 +52,8 @@ output "permissions_hash" {
   description = "SHA-256 over the permission files of this release."
   value       = module.permissions.permissions_hash
 }
+
+output "permissions_boundary_arn" {
+  description = "ARN of the permissions boundary on the role, or null when it has none."
+  value       = aws_iam_role.act.permissions_boundary
+}

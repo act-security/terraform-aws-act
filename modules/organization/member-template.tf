@@ -12,7 +12,16 @@ locals {
     }
   }
 
-  member_role_properties = {
+  member_boundary_is_arn = can(regex("^arn:", var.permissions_boundary_policy))
+
+  member_permissions_boundary = merge(
+    local.member_boundary_is_arn ? { PermissionsBoundary = var.permissions_boundary_policy } : {},
+    var.permissions_boundary_policy != null && !local.member_boundary_is_arn ? {
+      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${trimprefix(var.permissions_boundary_policy, "/")}" }
+    } : {},
+  )
+
+  member_role_properties = merge(local.member_permissions_boundary, {
     RoleName    = local.member_role_name
     Path        = var.member_role_path
     Description = "Read-only role Act assumes with an external ID"
@@ -37,7 +46,7 @@ locals {
         Value = value
       }
     ]
-  }
+  })
 
   member_template = {
     AWSTemplateFormatVersion = "2010-09-09"
