@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/act-security/terraform-aws-act/compare/v0.2.0...v0.2.1) (2026-11-30)
+
+
+### Features
+
+* permissions_boundary_policy for management and member roles ([#6](https://github.com/act-security/terraform-aws-act/issues/6)) ([3fd33d5](https://github.com/act-security/terraform-aws-act/commit/3fd33d59beb9c07e39f17f0a3894dc8a4c320039))
+
 ## [0.2.0](https://github.com/act-security/terraform-aws-act/compare/v0.1.0...v0.2.0) (2026-11-23)
 
 
