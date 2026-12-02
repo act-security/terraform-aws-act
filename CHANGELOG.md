@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/act-security/terraform-aws-act/compare/v0.2.1...v0.2.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* sync deployment_version with Act's templates ([#8](https://github.com/act-security/terraform-aws-act/issues/8)) ([fb7a764](https://github.com/act-security/terraform-aws-act/commit/fb7a764df459734f2e86d3fbc6f32f2487d4281a))
+
 ## [0.2.1](https://github.com/act-security/terraform-aws-act/compare/v0.2.0...v0.2.1) (2026-11-30)
 
 
