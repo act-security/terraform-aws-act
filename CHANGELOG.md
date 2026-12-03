@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/act-security/terraform-aws-act/compare/v0.2.2...v0.2.3) (2026-12-03)
+
+
+### Features
+
+* split the organization permissions boundary into management and member values ([#10](https://github.com/act-security/terraform-aws-act/issues/10)) ([8c1024c](https://github.com/act-security/terraform-aws-act/commit/8c1024c6932a312ddc41cf09343527ad0baa89a9))
+
 ## [0.2.2](https://github.com/act-security/terraform-aws-act/compare/v0.2.1...v0.2.2) (2026-12-02)
 
 
