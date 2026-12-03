@@ -12,12 +12,12 @@ locals {
     }
   }
 
-  member_boundary_is_arn = can(regex("^arn:", var.permissions_boundary_policy))
+  member_boundary_is_arn = can(regex("^arn:", local.member_permissions_boundary_policy))
 
   member_permissions_boundary = merge(
-    local.member_boundary_is_arn ? { PermissionsBoundary = var.permissions_boundary_policy } : {},
-    var.permissions_boundary_policy != null && !local.member_boundary_is_arn ? {
-      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${trimprefix(var.permissions_boundary_policy, "/")}" }
+    local.member_boundary_is_arn ? { PermissionsBoundary = local.member_permissions_boundary_policy } : {},
+    local.member_permissions_boundary_policy != null && !local.member_boundary_is_arn ? {
+      PermissionsBoundary = { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/${trimprefix(local.member_permissions_boundary_policy, "/")}" }
     } : {},
   )
 

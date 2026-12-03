@@ -78,7 +78,7 @@ A boundary only caps what the role can do. Use `Allow *` plus the actions you wa
 }
 ```
 
-`permissions_boundary_arn` keeps working unchanged and covers only the role in the account the module runs in. Set it or `permissions_boundary_policy`, not both. Only `permissions_boundary_policy` also covers the member roles of an organization.
+`permissions_boundary_arn` keeps working unchanged and covers only the role in the account the module runs in. Set it or `permissions_boundary_policy`, not both. The organization module takes separate `management_permissions_boundary_policy` and `member_permissions_boundary_policy` values instead, and treats `permissions_boundary_policy` and `permissions_boundary_arn` as deprecated there.
 
 ## Compatibility
 
