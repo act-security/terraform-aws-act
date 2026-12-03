@@ -78,7 +78,7 @@ A boundary only caps what the role can do. Use `Allow *` plus the actions you wa
 }
 ```
 
-`permissions_boundary_arn` keeps working unchanged and covers only the role in the account the module runs in. Set it or `permissions_boundary_policy`, not both. Only `permissions_boundary_policy` also covers the member roles of an organization.
+`permissions_boundary_arn` keeps working unchanged and covers only the role in the account the module runs in. Set it or `permissions_boundary_policy`, not both. The organization module takes separate `management_permissions_boundary_policy` and `member_permissions_boundary_policy` values instead, and treats `permissions_boundary_policy` and `permissions_boundary_arn` as deprecated there.
 
 ## Compatibility
 
@@ -86,7 +86,7 @@ Terraform 1.5.7 or later and the AWS provider 5.0 or later, 6.0 or later for the
 
 ## Permissions
 
-The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261130-1fe5cf66`.
+The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261203-6c792a79`.
 
 ### AWS managed policies
 

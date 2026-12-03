@@ -11,6 +11,9 @@ locals {
   root_id       = local.targets_given ? var.root_id : one(data.aws_organizations_organization.this.roots[*].id)
   target_ids    = local.root_id == null ? var.organizational_unit_ids : toset([local.root_id])
 
+  management_permissions_boundary_policy = var.management_permissions_boundary_policy != null ? var.management_permissions_boundary_policy : var.permissions_boundary_policy
+  member_permissions_boundary_policy     = var.member_permissions_boundary_policy != null ? var.member_permissions_boundary_policy : var.permissions_boundary_policy
+
   member_role_name = coalesce(var.member_role_name, var.role_name)
 
   delegated_admin_account_ids    = var.call_as == "DELEGATED_ADMIN" ? [data.aws_caller_identity.current.account_id] : []
@@ -30,7 +33,7 @@ module "role" {
   enable_eks_cluster_access   = var.enable_eks_cluster_access
   cloudtrail_bucket_name      = var.cloudtrail_bucket_name
   permissions_boundary_arn    = var.permissions_boundary_arn
-  permissions_boundary_policy = var.permissions_boundary_policy
+  permissions_boundary_policy = local.management_permissions_boundary_policy
   tags                        = var.tags
 }
 
@@ -71,6 +74,11 @@ resource "aws_cloudformation_stack_set" "members" {
     precondition {
       condition     = var.root_id == null || length(var.organizational_unit_ids) == 0
       error_message = "Set root_id or organizational_unit_ids, not both."
+    }
+
+    precondition {
+      condition     = (var.permissions_boundary_policy == null && var.permissions_boundary_arn == null) || (var.management_permissions_boundary_policy == null && var.member_permissions_boundary_policy == null)
+      error_message = "Set management_permissions_boundary_policy and member_permissions_boundary_policy, or the deprecated permissions_boundary_policy or permissions_boundary_arn, not both."
     }
 
     precondition {

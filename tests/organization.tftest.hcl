@@ -407,3 +407,110 @@ run "refuses_a_customer_managed_arn_as_policy_name" {
 
   expect_failures = [var.permissions_boundary_policy]
 }
+
+run "caps_only_the_management_role" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    management_permissions_boundary_policy = "guardrails/ActBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/guardrails/ActBoundary"
+    error_message = "The management role takes the management boundary."
+  }
+
+  assert {
+    condition     = output.member_permissions_boundary_policy == null
+    error_message = "Member roles must have no boundary output."
+  }
+
+  assert {
+    condition     = !strcontains(aws_cloudformation_stack_set.members.template_body, "PermissionsBoundary")
+    error_message = "Member roles must have no boundary."
+  }
+}
+
+run "caps_only_the_member_roles" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    member_permissions_boundary_policy = "MemberBoundary"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == null
+    error_message = "The management role must have no boundary."
+  }
+
+  assert {
+    condition     = output.member_permissions_boundary_policy == "MemberBoundary"
+    error_message = "The member boundary output carries the member value."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == { "Fn::Sub" = "arn:$${AWS::Partition}:iam::$${AWS::AccountId}:policy/MemberBoundary" }
+    error_message = "Member roles take the member boundary."
+  }
+}
+
+run "caps_the_management_and_member_roles_with_different_policies" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    management_permissions_boundary_policy = "ManagementBoundary"
+    member_permissions_boundary_policy     = "arn:aws:iam::aws:policy/PowerUserAccess"
+  }
+
+  assert {
+    condition     = output.permissions_boundary_arn == "arn:aws:iam::111111111111:policy/ManagementBoundary"
+    error_message = "The management role takes the management value."
+  }
+
+  assert {
+    condition     = jsondecode(aws_cloudformation_stack_set.members.template_body).Resources.ActSecurityRole.Properties.PermissionsBoundary == "arn:aws:iam::aws:policy/PowerUserAccess"
+    error_message = "Member roles take the member value."
+  }
+}
+
+run "refuses_the_old_policy_together_with_a_new_value" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_policy        = "ActBoundary"
+    member_permissions_boundary_policy = "MemberBoundary"
+  }
+
+  expect_failures = [aws_cloudformation_stack_set.members]
+}
+
+run "refuses_the_old_arn_together_with_a_new_value" {
+  command = plan
+
+  module {
+    source = "./modules/organization"
+  }
+
+  variables {
+    permissions_boundary_arn           = "arn:aws:iam::111111111111:policy/LegacyBoundary"
+    member_permissions_boundary_policy = "MemberBoundary"
+  }
+
+  expect_failures = [aws_cloudformation_stack_set.members]
+}

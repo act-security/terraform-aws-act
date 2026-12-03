@@ -24,8 +24,14 @@ variable "deployment_id" {
   type        = string
 }
 
-variable "permissions_boundary_policy" {
-  description = "Name, with an optional path, of a customer managed IAM policy that already exists in every target account, to cap the Act roles with. Null sets no boundary."
+variable "management_permissions_boundary_policy" {
+  description = "Name, with an optional path, of a customer managed IAM policy that already exists in the management account, or the ARN of an AWS managed policy, to cap the Act role in the management account with. Null sets no boundary."
+  type        = string
+  default     = null
+}
+
+variable "member_permissions_boundary_policy" {
+  description = "Name, with an optional path, of a customer managed IAM policy that already exists in every member account, or the ARN of an AWS managed policy, to cap the Act role in every member account with. Null sets no boundary."
   type        = string
   default     = null
 }

@@ -79,6 +79,11 @@ output "permissions_hash" {
 }
 
 output "permissions_boundary_arn" {
-  description = "ARN of the permissions boundary on the role in this account, or null when it has none. Member roles take `permissions_boundary_policy` only."
+  description = "ARN of the permissions boundary on the role in this account, or null when it has none."
   value       = module.role.permissions_boundary_arn
+}
+
+output "member_permissions_boundary_policy" {
+  description = "The permissions boundary policy name or AWS managed policy ARN the member roles get, or null when they have none."
+  value       = local.member_permissions_boundary_policy
 }
