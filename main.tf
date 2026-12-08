@@ -58,6 +58,10 @@ resource "aws_iam_policy" "group" {
   description = "Act read permissions: ${each.key}"
   policy      = each.value
   tags        = var.tags
+
+  lifecycle {
+    ignore_changes = [description]
+  }
 }
 
 resource "aws_iam_role_policy_attachment" "group" {
@@ -74,6 +78,10 @@ resource "aws_iam_policy" "core" {
   description = "Act read permissions: ${each.key}"
   policy      = each.value
   tags        = var.tags
+
+  lifecycle {
+    ignore_changes = [description]
+  }
 
   depends_on = [aws_iam_role_policy_attachment.group]
 }
