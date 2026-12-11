@@ -45,6 +45,7 @@
     },
     {
       "Action": [
+        "ram:GetPermission",
         "ram:GetResourcePolicies",
         "ram:GetResourceShareInvitations"
       ],

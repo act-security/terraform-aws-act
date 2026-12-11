@@ -27,7 +27,7 @@ run "creates_the_role_with_todays_permissions" {
   }
 
   assert {
-    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261211-78810d75"
+    condition     = aws_iam_role.act.tags["DeploymentVersion"] == "20261211-74261748"
     error_message = "The role must carry the DeploymentVersion tag Act reads."
   }
 
