@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/act-security/terraform-aws-act/compare/v0.2.4...v0.3.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* grant Act's RAM permission, resource policy and share invitation reads ([#15](https://github.com/act-security/terraform-aws-act/issues/15))
+
+### Features
+
+* grant Act's RAM permission, resource policy and share invitation reads ([#15](https://github.com/act-security/terraform-aws-act/issues/15)) ([94b454a](https://github.com/act-security/terraform-aws-act/commit/94b454ae02e4dd369ddff08046fe7adfdc2fbbcf))
+
 ## [0.2.4](https://github.com/act-security/terraform-aws-act/compare/v0.2.3...v0.2.4) (2026-12-03)
 
 
