@@ -45,6 +45,16 @@
     },
     {
       "Action": [
+        "ram:GetPermission",
+        "ram:GetResourcePolicies",
+        "ram:GetResourceShareInvitations"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityRamRead"
+    },
+    {
+      "Action": [
         "kinesis:GetResourcePolicy"
       ],
       "Effect": "Allow",

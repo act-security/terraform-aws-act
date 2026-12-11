@@ -1,6 +1,6 @@
 ## Permissions
 
-The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261203-a0a2ca57`.
+The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261211-74261748`.
 
 ### AWS managed policies
 
@@ -15,7 +15,7 @@ Every role gets these. Each file is an IAM policy document; `${account_id}`, `${
 
 | Policy | File | Statements | Services |
 | ------ | ---- | ---------- | -------- |
-| `CustomPolicy1` | [`policies/custom-policy-1.json`](policies/custom-policy-1.json) | 9 | `apigateway`, `dynamodb`, `eks`, `kafka`, `kafka-cluster`, `kinesis`, `lambda`, `organizations`, `s3express`, `ssm` |
+| `CustomPolicy1` | [`policies/custom-policy-1.json`](policies/custom-policy-1.json) | 10 | `apigateway`, `dynamodb`, `eks`, `kafka`, `kafka-cluster`, `kinesis`, `lambda`, `organizations`, `ram`, `s3express`, `ssm` |
 | `CustomPolicy2` | [`policies/custom-policy-2.json`](policies/custom-policy-2.json) | 9 | `cloudformation`, `cloudhsm`, `cloudtrail`, `iot`, `network-firewall`, `networkmanager`, `s3`, `signin` |
 
 ### Permission groups
