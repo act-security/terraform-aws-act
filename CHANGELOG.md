@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/act-security/terraform-aws-act/compare/v0.3.0...v1.0.0) (2026-12-15)
+
+
+### Documentation
+
+* declare the module stable at 1.0 ([#17](https://github.com/act-security/terraform-aws-act/issues/17)) ([40572b6](https://github.com/act-security/terraform-aws-act/commit/40572b6ae7c873b9b8e4c96750f45eb2e341f9a0))
+
 ## [0.3.0](https://github.com/act-security/terraform-aws-act/compare/v0.2.4...v0.3.0) (2026-12-11)
 
 
