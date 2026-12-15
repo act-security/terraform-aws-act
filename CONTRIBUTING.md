@@ -28,7 +28,7 @@ Point the `aws` provider at a sandbox account, or a sandbox organization's manag
 
 ## Permissions
 
-`policies/` is the only place permissions live: `manifest.json` lists the AWS managed policies and the Act policy files, and each Act policy is a JSON policy document. The role in the current account, the member-account StackSet and the Permissions section of the README are all built from these files. The content mirrors what Act requests from the console; change it only together with Act's onboarding. Granting more is a breaking change: title the pull request `feat!:` so release-please cuts a major once the module is at 1.0.
+`policies/` is the only place permissions live: `manifest.json` lists the AWS managed policies and the Act policy files, and each Act policy is a JSON policy document. The role in the current account, the member-account StackSet and the Permissions section of the README are all built from these files. The content mirrors what Act requests from the console; change it only together with Act's onboarding. Granting more is a breaking change: title the pull request `feat!:` so release-please cuts a major version.
 
 `deployment_version` in `manifest.json` is the value Act compares with the role's `DeploymentVersion` tag. Update it together with the policy content, to the version Act ships with that content.
 
