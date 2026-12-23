@@ -14,23 +14,26 @@ Its inputs are the onboarding values Act issues for the target (role name, exter
 
 One account:
 
+<!-- x-release-please-start-version -->
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "~> 1.0"
+  version = "1.0.0"
 
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id       = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
   act_principal_arn = "arn:aws:iam::222222222222:role/act-principal"
 }
 ```
+<!-- x-release-please-end -->
 
 A whole organization, from the management account:
 
+<!-- x-release-please-start-version -->
 ```hcl
 module "act" {
   source  = "act-security/act/aws//modules/organization"
-  version = "~> 1.0"
+  version = "1.0.0"
 
   deployment_id     = "5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
@@ -38,6 +41,7 @@ module "act" {
   act_principal_arn = "arn:aws:iam::222222222222:role/act-principal"
 }
 ```
+<!-- x-release-please-end -->
 
 Set `organizational_unit_ids` to cover some units instead of the root, and `call_as = "DELEGATED_ADMIN"` to run from a StackSets delegated administrator. See [`examples/`](examples) for each target.
 
@@ -47,10 +51,11 @@ Every permission group (Kubernetes inside EKS, CloudTrail logs, AI services) is 
 
 Set `permissions_boundary_policy` to cap the Act role with a permissions boundary you own, without editing the module. It is the name of a customer managed IAM policy, with an optional path and no leading slash (`ActBoundary` or `guardrails/ActBoundary`), or the ARN of an AWS managed policy (`arn:aws:iam::aws:policy/Name`, also `aws-cn` and `aws-us-gov`), which is used as-is because it is the same in every account. For a name, the module builds the ARN in each account as `arn:<partition>:iam::<account id>:policy/<value>`. An ARN with an account ID is rejected, because it pins one account and breaks member accounts. The role's effective permissions are the intersection of Act's policies and your boundary.
 
+<!-- x-release-please-start-version -->
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "~> 1.0"
+  version = "1.0.0"
 
   role_name                   = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id                 = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
@@ -58,6 +63,7 @@ module "act" {
   permissions_boundary_policy = "guardrails/ActBoundary"
 }
 ```
+<!-- x-release-please-end -->
 
 A customer managed boundary policy must exist with the same name and path in the account before you apply; an AWS managed policy needs no preparation. For an organization that means the management account and every member account: a StackSet instance in an account without the policy fails, and so does every member account the StackSet deploys to automatically later. Roll the policy out first, with your own StackSet, Control Tower customization or account baseline. A service control policy does not apply to the management account, which is why the boundary is the way to cap the role there.
 
