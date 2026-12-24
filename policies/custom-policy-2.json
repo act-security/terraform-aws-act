@@ -95,6 +95,24 @@
       "Effect": "Allow",
       "Resource": "*",
       "Sid": "ActSecurityNetworkFirewallTlsAndEndpointAssociationRead"
+    },
+    {
+      "Action": [
+        "kms:Decrypt"
+      ],
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": [
+            "sso.*.amazonaws.com",
+            "identitystore.*.amazonaws.com"
+          ]
+        }
+      },
+      "Effect": "Allow",
+      "Resource": [
+        "arn:aws:kms:*:*:key/*"
+      ],
+      "Sid": "ActSecurityIdentityCenterKMSDecrypt"
     }
   ],
   "Version": "2012-10-17"
