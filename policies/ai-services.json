@@ -78,6 +78,181 @@
       "Effect": "Allow",
       "Resource": "arn:aws:sagemaker:*:*:model-package-group/*",
       "Sid": "ActSecuritySageMakerModelPackageGroupPolicyRead"
+    },
+    {
+      "Action": [
+        "aoss:ListSecurityPolicies",
+        "aoss:ListVpcEndpoints",
+        "aoss:BatchGetVpcEndpoint"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityOpenSearchServerlessNetworkRead"
+    },
+    {
+      "Action": [
+        "neptune-graph:ListGraphs",
+        "neptune-graph:GetGraph",
+        "neptune-graph:ListPrivateGraphEndpoints"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityNeptuneAnalyticsRead"
+    },
+    {
+      "Action": [
+        "kendra:DescribeDataSource",
+        "kendra:ListDataSourceSyncJobs",
+        "kendra:ListExperiences",
+        "kendra:DescribeExperience",
+        "kendra:ListFaqs",
+        "kendra:DescribeFaq",
+        "kendra:ListAccessControlConfigurations",
+        "kendra:DescribeAccessControlConfiguration"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityKendraRead"
+    },
+    {
+      "Action": [
+        "codewhisperer:ListProfiles",
+        "codewhisperer:ListCustomizations",
+        "codewhisperer:GetCustomization",
+        "codewhisperer:ListCustomizationVersions",
+        "codewhisperer:ListCustomizationPermissions",
+        "codewhisperer:ListTagsForResource"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityQDeveloperRead"
+    },
+    {
+      "Action": [
+        "qbusiness:ListPluginActions",
+        "qbusiness:ListDataAccessors",
+        "qbusiness:GetDataAccessor",
+        "qbusiness:ListIntegrations",
+        "qbusiness:GetIntegration",
+        "qbusiness:GetChatControlsConfiguration",
+        "qbusiness:ListChatResponseConfigurations",
+        "qbusiness:GetChatResponseConfiguration",
+        "q:ListPlugins"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityQBusinessRead"
+    },
+    {
+      "Action": [
+        "wisdom:ListAIAgents",
+        "wisdom:GetAIAgent",
+        "wisdom:ListAIAgentVersions",
+        "wisdom:ListAIPrompts",
+        "wisdom:GetAIPrompt",
+        "wisdom:ListAIPromptVersions",
+        "wisdom:ListAIGuardrails",
+        "wisdom:GetAIGuardrail",
+        "wisdom:ListAIGuardrailVersions",
+        "wisdom:ListKnowledgeBases",
+        "wisdom:GetKnowledgeBase",
+        "wisdom:ListAssistantAssociations",
+        "wisdom:GetAssistantAssociation",
+        "wisdom:ListTagsForResource"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityQConnectRead"
+    },
+    {
+      "Action": [
+        "lex:ListBotLocales",
+        "lex:DescribeBotLocale",
+        "lex:ListBotAliases",
+        "lex:DescribeBotAlias",
+        "lex:ListBotVersions",
+        "lex:DescribeBotVersion",
+        "lex:ListTagsForResource"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityLexRead"
+    },
+    {
+      "Action": [
+        "nova-act:ListWorkflowDefinitions",
+        "nova-act:GetWorkflowDefinition"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityNovaActRead"
+    },
+    {
+      "Action": [
+        "transform:ListProfiles",
+        "transform:ListAgents",
+        "transform:GetAgent",
+        "transform:ListConnectors",
+        "transform:GetConnector",
+        "transform:GetAccountSettings",
+        "transform:GetAgentRuntimeConfiguration",
+        "transform:ListTagsForResource"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityTransformRead"
+    },
+    {
+      "Action": [
+        "finops-agent:ListAgentSpaces",
+        "finops-agent:GetAgentSpace",
+        "finops-agent:ListIntegrations",
+        "finops-agent:GetIntegration",
+        "finops-agent:ListConnections",
+        "finops-agent:GetConnection",
+        "finops-agent:ListAutomations",
+        "finops-agent:GetAutomation",
+        "finops-agent:GetOrganizationAccess"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityFinOpsAgentRead"
+    },
+    {
+      "Action": [
+        "bedrock:ListProjects",
+        "bedrock:GetProject",
+        "bedrock:GetProjectDataRetentionStorage",
+        "bedrock:ListAnthropicAgents",
+        "bedrock:GetAnthropicAgent",
+        "bedrock:ListAnthropicAgentVersions",
+        "bedrock:ListAnthropicMemoryStores",
+        "bedrock:GetAnthropicMemoryStore",
+        "bedrock:GetAnthropicEncryptionConfiguration"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityBedrockProjectsRead"
+    },
+    {
+      "Action": [
+        "agent-registry:GetRegistryRecord",
+        "agent-registry:ListPublishers",
+        "agent-registry:GetPublisher",
+        "agent-registry:ListPublisherAssociations"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityAgentRegistryRead"
+    },
+    {
+      "Action": [
+        "aws-external-anthropic:ListDeployments",
+        "aws-external-anthropic:GetDeployment"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityClaudePlatformRead"
     }
   ],
   "Version": "2012-10-17"

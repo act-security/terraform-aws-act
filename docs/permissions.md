@@ -1,6 +1,6 @@
 ## Permissions
 
-The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261211-74261748`.
+The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261226-60683bb8`.
 
 ### AWS managed policies
 
@@ -26,4 +26,4 @@ Every group is granted by default, as in the Act console. Set `permission_groups
 | ----- | -------------- | -------------- | ------ | ---------- | -------- |
 | `kubernetes` | **Scan Kubernetes inside EKS clusters.** Lets the role create a view-only EKS access entry for itself on each cluster and read Kubernetes objects through it. | `eks_cluster_access` | [`policies/eks-cluster-access.json`](policies/eks-cluster-access.json) | 5 | `eks` |
 | `cloudtrail_logs` | **CloudTrail logs.** Lets the role read CloudTrail log files in S3 and log events in CloudWatch Logs, and decrypt them with KMS through those services. | `cloudtrail_logs` | [`policies/cloudtrail-logs.json`](policies/cloudtrail-logs.json) | 5 | `kms`, `logs`, `s3` |
-| `ai_services` | **AI services.** Lets the role read Amazon Bedrock, Bedrock AgentCore, OpenSearch Serverless and SageMaker model package group details the AWS managed policies leave out. | `ai_services` | [`policies/ai-services.json`](policies/ai-services.json) | 4 | `aoss`, `bedrock`, `bedrock-agentcore`, `sagemaker` |
+| `ai_services` | **AI services.** Lets the connector role read AI service details the AWS managed policies leave out: Amazon Bedrock, Bedrock AgentCore, knowledge base vector stores, SageMaker model package groups, Amazon Q, Kendra, Lex, Nova Act, AWS Transform, the FinOps agent and the agent registry. | `ai_services` | [`policies/ai-services.json`](policies/ai-services.json) | 17 | `agent-registry`, `aoss`, `aws-external-anthropic`, `bedrock`, `bedrock-agentcore`, `codewhisperer`, `finops-agent`, `kendra`, `lex`, `neptune-graph`, `nova-act`, `q`, `qbusiness`, `sagemaker`, `transform`, `wisdom` |

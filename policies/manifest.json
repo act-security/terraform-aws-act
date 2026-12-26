@@ -1,5 +1,5 @@
 {
-  "deployment_version": "20261211-74261748",
+  "deployment_version": "20261226-60683bb8",
   "managed_policies": [
     {
       "arn": "arn:aws:iam::aws:policy/SecurityAudit",
@@ -45,7 +45,7 @@
       "group": "ai_services",
       "capability": "ai_services",
       "label": "AI services",
-      "description": "Lets the role read Amazon Bedrock, Bedrock AgentCore, OpenSearch Serverless and SageMaker model package group details the AWS managed policies leave out.",
+      "description": "Lets the connector role read AI service details the AWS managed policies leave out: Amazon Bedrock, Bedrock AgentCore, knowledge base vector stores, SageMaker model package groups, Amazon Q, Kendra, Lex, Nova Act, AWS Transform, the FinOps agent and the agent registry.",
       "policy": {
         "name": "AiServices",
         "file": "ai-services.json"
