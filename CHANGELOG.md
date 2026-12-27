@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/act-security/terraform-aws-act/compare/v1.0.0...v2.0.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* grant Act's CodeBuild report group, fleet and sandbox reads and Glue trigger reads ([#22](https://github.com/act-security/terraform-aws-act/issues/22))
+
+### Features
+
+* grant Act's CodeBuild report group, fleet and sandbox reads and Glue trigger reads ([#22](https://github.com/act-security/terraform-aws-act/issues/22)) ([8b2390b](https://github.com/act-security/terraform-aws-act/commit/8b2390bb59e3bd0346ded0a9e675320e7b10a0b7))
+
 ## [1.0.0](https://github.com/act-security/terraform-aws-act/compare/v0.3.0...v1.0.0) (2026-12-15)
 
 
