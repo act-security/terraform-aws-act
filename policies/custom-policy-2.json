@@ -95,6 +95,25 @@
       "Effect": "Allow",
       "Resource": "*",
       "Sid": "ActSecurityNetworkFirewallTlsAndEndpointAssociationRead"
+    },
+    {
+      "Action": [
+        "codebuild:List*",
+        "codebuild:BatchGetReportGroups",
+        "codebuild:BatchGetFleets",
+        "codebuild:BatchGetSandboxes"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityCodeBuildReportGroupFleetAndSandboxRead"
+    },
+    {
+      "Action": [
+        "glue:GetTriggers"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityGlueTriggerRead"
     }
   ],
   "Version": "2012-10-17"
