@@ -2,16 +2,6 @@
   "Statement": [
     {
       "Action": [
-        "s3:GetAccessGrantsInstance",
-        "s3:ListAccessGrantsLocations",
-        "s3:ListTagsForResource"
-      ],
-      "Effect": "Allow",
-      "Resource": "*",
-      "Sid": "ActSecurityS3AccessGrantsRead"
-    },
-    {
-      "Action": [
         "s3:GetJobTagging",
         "s3:GetStorageLensConfigurationTagging"
       ],
@@ -95,6 +85,25 @@
       "Effect": "Allow",
       "Resource": "*",
       "Sid": "ActSecurityNetworkFirewallTlsAndEndpointAssociationRead"
+    },
+    {
+      "Action": [
+        "codebuild:List*",
+        "codebuild:BatchGetReportGroups",
+        "codebuild:BatchGetFleets",
+        "codebuild:BatchGetSandboxes"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityCodeBuildReportGroupFleetAndSandboxRead"
+    },
+    {
+      "Action": [
+        "glue:GetTriggers"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityGlueTriggerRead"
     },
     {
       "Action": [

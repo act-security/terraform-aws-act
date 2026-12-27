@@ -18,7 +18,7 @@ One account:
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "1.0.0"
+  version = "2.0.0"
 
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id       = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
@@ -33,7 +33,7 @@ A whole organization, from the management account:
 ```hcl
 module "act" {
   source  = "act-security/act/aws//modules/organization"
-  version = "1.0.0"
+  version = "2.0.0"
 
   deployment_id     = "5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
@@ -55,7 +55,7 @@ Set `permissions_boundary_policy` to cap the Act role with a permissions boundar
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "1.0.0"
+  version = "2.0.0"
 
   role_name                   = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id                 = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
@@ -92,7 +92,7 @@ Terraform 1.5.7 or later and the AWS provider 5.0 or later, 6.0 or later for the
 
 ## Permissions
 
-The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261224-32cc8df8`.
+The role gets these permissions and nothing else: exactly what Act requests when you connect AWS from the Act console. The files in [`policies/`](policies) are the only source; the module and this section are built from them, and CI fails when this section drifts from them. Member roles in an organization get the same set. The role carries the tag `DeploymentVersion = 20261227-b24751d4`.
 
 ### AWS managed policies
 
@@ -107,8 +107,8 @@ Every role gets these. Each file is an IAM policy document; `${account_id}`, `${
 
 | Policy | File | Statements | Services |
 | ------ | ---- | ---------- | -------- |
-| `CustomPolicy1` | [`policies/custom-policy-1.json`](policies/custom-policy-1.json) | 10 | `apigateway`, `dynamodb`, `eks`, `kafka`, `kafka-cluster`, `kinesis`, `lambda`, `organizations`, `ram`, `s3express`, `ssm` |
-| `CustomPolicy2` | [`policies/custom-policy-2.json`](policies/custom-policy-2.json) | 10 | `cloudformation`, `cloudhsm`, `cloudtrail`, `iot`, `kms`, `network-firewall`, `networkmanager`, `s3`, `signin` |
+| `CustomPolicy1` | [`policies/custom-policy-1.json`](policies/custom-policy-1.json) | 11 | `apigateway`, `dynamodb`, `eks`, `kafka`, `kafka-cluster`, `kinesis`, `lambda`, `organizations`, `ram`, `s3`, `s3express`, `ssm` |
+| `CustomPolicy2` | [`policies/custom-policy-2.json`](policies/custom-policy-2.json) | 11 | `cloudformation`, `cloudhsm`, `cloudtrail`, `codebuild`, `glue`, `iot`, `kms`, `network-firewall`, `networkmanager`, `s3`, `signin` |
 
 ### Permission groups
 
