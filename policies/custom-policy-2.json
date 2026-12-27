@@ -2,6 +2,16 @@
   "Statement": [
     {
       "Action": [
+        "s3:GetAccessGrantsInstance",
+        "s3:ListAccessGrantsLocations",
+        "s3:ListTagsForResource"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityS3AccessGrantsRead"
+    },
+    {
+      "Action": [
         "s3:GetJobTagging",
         "s3:GetStorageLensConfigurationTagging"
       ],
@@ -88,11 +98,9 @@
     },
     {
       "Action": [
-        "codebuild:ListReportGroups",
+        "codebuild:List*",
         "codebuild:BatchGetReportGroups",
-        "codebuild:ListFleets",
         "codebuild:BatchGetFleets",
-        "codebuild:ListSandboxes",
         "codebuild:BatchGetSandboxes"
       ],
       "Effect": "Allow",

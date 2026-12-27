@@ -109,16 +109,6 @@
         "arn:aws:apigateway:*:*:/domainnameaccessassociations"
       ],
       "Sid": "ActSecurityAPIGatewayAccess"
-    },
-    {
-      "Action": [
-        "s3:GetAccessGrantsInstance",
-        "s3:ListAccessGrantsLocations",
-        "s3:ListTagsForResource"
-      ],
-      "Effect": "Allow",
-      "Resource": "*",
-      "Sid": "ActSecurityS3AccessGrantsRead"
     }
   ],
   "Version": "2012-10-17"
