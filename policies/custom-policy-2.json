@@ -2,16 +2,6 @@
   "Statement": [
     {
       "Action": [
-        "s3:GetAccessGrantsInstance",
-        "s3:ListAccessGrantsLocations",
-        "s3:ListTagsForResource"
-      ],
-      "Effect": "Allow",
-      "Resource": "*",
-      "Sid": "ActSecurityS3AccessGrantsRead"
-    },
-    {
-      "Action": [
         "s3:GetJobTagging",
         "s3:GetStorageLensConfigurationTagging"
       ],
@@ -114,6 +104,24 @@
       "Effect": "Allow",
       "Resource": "*",
       "Sid": "ActSecurityGlueTriggerRead"
+    },
+    {
+      "Action": [
+        "kms:Decrypt"
+      ],
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": [
+            "sso.*.amazonaws.com",
+            "identitystore.*.amazonaws.com"
+          ]
+        }
+      },
+      "Effect": "Allow",
+      "Resource": [
+        "arn:aws:kms:*:*:key/*"
+      ],
+      "Sid": "ActSecurityIdentityCenterKMSDecrypt"
     }
   ],
   "Version": "2012-10-17"
