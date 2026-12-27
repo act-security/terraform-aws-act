@@ -18,7 +18,7 @@ One account:
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "1.0.0"
+  version = "2.0.0"
 
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id       = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
@@ -33,7 +33,7 @@ A whole organization, from the management account:
 ```hcl
 module "act" {
   source  = "act-security/act/aws//modules/organization"
-  version = "1.0.0"
+  version = "2.0.0"
 
   deployment_id     = "5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   role_name         = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
@@ -55,7 +55,7 @@ Set `permissions_boundary_policy` to cap the Act role with a permissions boundar
 ```hcl
 module "act" {
   source  = "act-security/act/aws"
-  version = "1.0.0"
+  version = "2.0.0"
 
   role_name                   = "ActSecurityRole-5a7e2c1d-3b4f-4a6e-8c9d-0e1f2a3b4c5d"
   external_id                 = "8c0f4b6e-2d1a-4f3c-9b7e-6a5d4c3b2a10"
