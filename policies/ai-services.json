@@ -78,6 +78,51 @@
       "Effect": "Allow",
       "Resource": "arn:aws:sagemaker:*:*:model-package-group/*",
       "Sid": "ActSecuritySageMakerModelPackageGroupPolicyRead"
+    },
+    {
+      "Action": [
+        "aoss:ListSecurityPolicies",
+        "aoss:ListVpcEndpoints",
+        "aoss:BatchGetVpcEndpoint"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityOpenSearchServerlessNetworkRead"
+    },
+    {
+      "Action": [
+        "neptune-graph:ListGraphs",
+        "neptune-graph:GetGraph",
+        "neptune-graph:ListPrivateGraphEndpoints"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityNeptuneAnalyticsRead"
+    },
+    {
+      "Action": [
+        "bedrock:ListProjects",
+        "bedrock:GetProject",
+        "bedrock:GetProjectDataRetentionStorage",
+        "bedrock:ListAnthropicAgents",
+        "bedrock:GetAnthropicAgent",
+        "bedrock:ListAnthropicAgentVersions",
+        "bedrock:ListAnthropicMemoryStores",
+        "bedrock:GetAnthropicMemoryStore",
+        "bedrock:GetAnthropicEncryptionConfiguration"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityBedrockProjectsRead"
+    },
+    {
+      "Action": [
+        "aws-external-anthropic:ListDeployments",
+        "aws-external-anthropic:GetDeployment"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "ActSecurityClaudePlatformRead"
     }
   ],
   "Version": "2012-10-17"
