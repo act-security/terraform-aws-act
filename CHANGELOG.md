@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/act-security/terraform-aws-act/compare/v2.0.0...v3.0.0) (2026-12-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* let Act read an Identity Center encrypted with a customer managed key ([#20](https://github.com/act-security/terraform-aws-act/issues/20))
+
+### Features
+
+* let Act read an Identity Center encrypted with a customer managed key ([#20](https://github.com/act-security/terraform-aws-act/issues/20)) ([5ee2da6](https://github.com/act-security/terraform-aws-act/commit/5ee2da60d7af62760f0c035ffa52be8f7bec473c))
+
 ## [2.0.0](https://github.com/act-security/terraform-aws-act/compare/v1.0.0...v2.0.0) (2026-12-27)
 
 
