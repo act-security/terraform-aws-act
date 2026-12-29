@@ -1,5 +1,5 @@
 {
-  "deployment_version": "20261227-b24751d4",
+  "deployment_version": "20261229-06dac08e",
   "managed_policies": [
     {
       "arn": "arn:aws:iam::aws:policy/SecurityAudit",
@@ -45,7 +45,7 @@
       "group": "ai_services",
       "capability": "ai_services",
       "label": "AI services",
-      "description": "Lets the role read Amazon Bedrock, Bedrock AgentCore, OpenSearch Serverless and SageMaker model package group details the AWS managed policies leave out.",
+      "description": "Lets the connector role read AI service details the AWS managed policies leave out: Amazon Bedrock and its projects and Anthropic agents, Bedrock AgentCore, knowledge base vector stores and SageMaker model package groups.",
       "policy": {
         "name": "AiServices",
         "file": "ai-services.json"
