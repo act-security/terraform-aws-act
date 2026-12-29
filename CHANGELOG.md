@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/act-security/terraform-aws-act/compare/v3.0.0...v4.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **RD-19112:** grant Act's AI service reads ([#21](https://github.com/act-security/terraform-aws-act/issues/21))
+
+### Features
+
+* **RD-19112:** grant Act's AI service reads ([#21](https://github.com/act-security/terraform-aws-act/issues/21)) ([5ce51f0](https://github.com/act-security/terraform-aws-act/commit/5ce51f01ceaf05053b588ca99dbc5c5c9d766239))
+
 ## [3.0.0](https://github.com/act-security/terraform-aws-act/compare/v2.0.0...v3.0.0) (2026-12-27)
 
 
