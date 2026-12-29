@@ -83,7 +83,8 @@
       "Action": [
         "aoss:ListSecurityPolicies",
         "aoss:ListVpcEndpoints",
-        "aoss:BatchGetVpcEndpoint"
+        "aoss:BatchGetVpcEndpoint",
+        "aoss:ListAccessPolicies"
       ],
       "Effect": "Allow",
       "Resource": "*",
@@ -92,7 +93,6 @@
     {
       "Action": [
         "neptune-graph:ListGraphs",
-        "neptune-graph:GetGraph",
         "neptune-graph:ListPrivateGraphEndpoints"
       ],
       "Effect": "Allow",
@@ -102,27 +102,14 @@
     {
       "Action": [
         "bedrock:ListProjects",
-        "bedrock:GetProject",
-        "bedrock:GetProjectDataRetentionStorage",
         "bedrock:ListAnthropicAgents",
         "bedrock:GetAnthropicAgent",
-        "bedrock:ListAnthropicAgentVersions",
         "bedrock:ListAnthropicMemoryStores",
-        "bedrock:GetAnthropicMemoryStore",
         "bedrock:GetAnthropicEncryptionConfiguration"
       ],
       "Effect": "Allow",
       "Resource": "*",
       "Sid": "ActSecurityBedrockProjectsRead"
-    },
-    {
-      "Action": [
-        "aws-external-anthropic:ListDeployments",
-        "aws-external-anthropic:GetDeployment"
-      ],
-      "Effect": "Allow",
-      "Resource": "*",
-      "Sid": "ActSecurityClaudePlatformRead"
     }
   ],
   "Version": "2012-10-17"
