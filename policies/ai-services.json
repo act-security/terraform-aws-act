@@ -24,7 +24,6 @@
         "bedrock:ListDataAutomationLibraries",
         "bedrock:GetDataAutomationLibrary",
         "bedrock:GetResourcePolicy",
-        "bedrock:GetAgentMemory",
         "bedrock:ListEnforcedGuardrailsConfiguration"
       ],
       "Effect": "Allow",

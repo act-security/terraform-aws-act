@@ -1,5 +1,5 @@
 {
-  "deployment_version": "20261229-06dac08e",
+  "deployment_version": "20261231-c0c54c5c",
   "managed_policies": [
     {
       "arn": "arn:aws:iam::aws:policy/SecurityAudit",
